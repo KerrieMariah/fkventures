@@ -6,7 +6,7 @@ import { ArrowDown } from "lucide-react"
 function FloatingParticle({ delay, size, x, top, duration }: { delay: number; size: number; x: number; top: number; duration: number }) {
   return (
     <div
-      className="absolute rounded-full bg-primary/20 animate-pulse"
+      className="absolute rounded-full bg-primary/25 animate-[hero-float_ease-in-out_infinite]"
       style={{
         width: size,
         height: size,
@@ -56,8 +56,8 @@ export function HeroSection() {
       ref={containerRef}
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6"
     >
-      {/* Animated background grid */}
-      <div className="absolute inset-0 opacity-[0.04]">
+      {/* Animated background grid - stronger for depth */}
+      <div className="absolute inset-0 opacity-[0.07]">
         <div
           className="h-full w-full"
           style={{
@@ -70,11 +70,14 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Glow orb */}
+      {/* Gradient vignette - edges darker for focus */}
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_80%_80%_at_50%_50%,transparent_40%,var(--background)_100%)] opacity-60" />
+
+      {/* Glow orb - larger, pulsing, follows mouse */}
       <div
-        className="absolute w-[600px] h-[600px] rounded-full opacity-20 blur-[120px] pointer-events-none bg-primary/40"
+        className="absolute left-1/2 top-1/2 w-[700px] h-[700px] rounded-full blur-[140px] pointer-events-none bg-primary/50 animate-[hero-glow-pulse_6s_ease-in-out_infinite]"
         style={{
-          transform: `translate(${mousePos.x * 2}px, ${mousePos.y * 2}px)`,
+          transform: `translate(calc(-50% + ${mousePos.x * 2}px), calc(-50% + ${mousePos.y * 2}px))`,
           transition: "transform 0.5s ease-out",
         }}
       />
@@ -87,11 +90,11 @@ export function HeroSection() {
       {/* Content */}
       <div className="relative z-10 max-w-5xl text-center">
         <div
-          className={`transition-all duration-1000 ${
+          className={`transition-all duration-1000 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-4 py-1.5 mb-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-secondary/60 px-4 py-1.5 mb-8 shadow-[0_0_20px_-5px_var(--primary)]">
             <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
             <span className="text-xs uppercase tracking-widest text-muted-foreground">
               Venture Studio
@@ -100,12 +103,25 @@ export function HeroSection() {
         </div>
 
         <h1
-          className={`text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tighter text-balance transition-all duration-1000 delay-200 ${
+          className={`text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tighter text-balance transition-all duration-1000 ease-out delay-200 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}
         >
-          <span className="block text-foreground">We Build</span>
-          <span className="block text-primary">
+          <span className={`block text-foreground transition-all duration-1000 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: "300ms" }}>
+            We Build
+          </span>
+          <span
+            className={`block transition-all duration-1000 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+            style={{
+              transitionDelay: "500ms",
+              background: "linear-gradient(120deg, var(--primary) 0%, oklch(0.75 0.12 175) 40%, var(--primary) 100%)",
+              backgroundSize: "200% auto",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+              animation: "hero-shine 8s ease-in-out infinite",
+            }}
+          >
             The Future
           </span>
         </h1>
@@ -126,7 +142,7 @@ export function HeroSection() {
         >
           <a
             href="#work"
-            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:scale-105"
+            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_-5px_var(--primary)]"
           >
             <span className="relative z-10">Explore Our Work</span>
             <span className="absolute inset-0 bg-foreground translate-y-full group-hover:translate-y-0 transition-transform duration-500" />

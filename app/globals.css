@@ -133,6 +133,20 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Hero attention-grabbing animations */
+@keyframes hero-shine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.05); }
+}
+@keyframes hero-glow-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.4; }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
